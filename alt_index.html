@@ -681,9 +681,13 @@
 
     .lead-logo {
       width: 100%;
-      max-width: 140px;
+      max-width: 160px;
       height: auto;
       object-fit: contain;
+    }
+
+    .lead-logo--large {
+      max-width: 260px;
     }
 
     /* ─────────────────────────────────────────────────────
@@ -1074,9 +1078,13 @@
 
     .lead-content-row {
       display: grid;
-      grid-template-columns: 1fr 140px;
+      grid-template-columns: 1fr 160px;
       gap: 2rem;
       align-items: start;
+    }
+
+    .lead-content-row--wide {
+      grid-template-columns: 1fr 260px;
     }
 
     .lead-item-title {
@@ -1487,7 +1495,8 @@
         grid-template-columns: 1fr;
       }
 
-      .lead-content-row {
+      .lead-content-row,
+      .lead-content-row--wide {
         grid-template-columns: 1fr;
       }
 
@@ -1808,29 +1817,8 @@
   </section>
 
   <!-- ═══ LEADERSHIP ════════════════════════════════════ -->
-  <section class="lead-section" id="leadership">
-    <div class="lead-left">
-      <p class="sec-label sr" style="margin-bottom:1.5rem">04 — Leadership</p>
-      <h2 class="sec-head sr" d="1">
-        <span class="sh-solid">COMMUNITY &amp;</span><br>
-        <span class="sh-stroke">INITIATIVE.</span>
-      </h2>
-      <div class="lead-content-row">
-        <div id="lead-list"></div>
-        <div class="lead-logo-container sr" d="1">
-          <img src="assets/tech_bizz_club_symbol.svg" alt="Tech Bizz Club Emblem" class="lead-logo" />
-        </div>
-      </div>
-    </div>
-    <div class="lead-right sr" d="2">
-      <span class="lead-badge gold">Founder &amp; Captain</span>
-      <span class="lead-badge out">Tech Bizz Club</span>
-      <span class="lead-badge out">2022 — 2025</span>
-      <p class="lead-quote">
-        "Building communities that build things — engineering culture through mentorship, competition and hands-on
-        work."
-      </p>
-    </div>
+  <section id="leadership">
+    <div id="lead-list"></div>
   </section>
 
   <!-- ═══ EDUCATION ═════════════════════════════════════ -->
@@ -2030,20 +2018,71 @@
       }
 
       /* Leadership */
+      const LEADERSHIP_META = {
+        'Founder & Captain — Tech Bizz Club': {
+          role: 'Founder & Captain',
+          org: 'Tech Bizz Club',
+          period: '2022 — 2025',
+          quote: '"Building communities that build things — engineering culture through mentorship, competition and hands-on work."',
+          largeLogo: false
+        },
+        'Lead, Outreach & Relations - The Robotics Society - Student Chapter, IIT Delhi': {
+          role: 'Lead, Outreach & Relations',
+          org: 'TRS — Student Chapter, IIT Delhi',
+          period: '2026 — Ongoing',
+          quote: '"Connecting people who build things: bringing industry, experts and the IIT Delhi community closer to robotics"',
+          largeLogo: true
+        }
+      };
       if (data.leadership) {
         const list = document.getElementById('lead-list');
         if (list) {
-          list.innerHTML = data.leadership.map(entry => {
+          list.innerHTML = data.leadership.map((entry, i) => {
             const buls = entry.bullets.map(b => `<li>${esc(b)}</li>`).join('');
             const lnk = entry.link
               ? `<a class="pe-link" href="${esc(altHref(entry.link))}"${entry.link.external ? ' target="_blank" rel="noopener"' : ''}>${esc(entry.link.label)}</a>`
               : '';
+            const meta = LEADERSHIP_META[entry.title] || {
+              role: entry.title,
+              org: '',
+              period: entry.year,
+              quote: '',
+              largeLogo: false
+            };
+            const headerHTML = i === 0 ? `
+              <p class="sec-label sr" style="margin-bottom:1.5rem">04 — Leadership</p>
+              <h2 class="sec-head sr" d="1">
+                <span class="sh-solid">COMMUNITY &amp;</span><br>
+                <span class="sh-stroke">INITIATIVE.</span>
+              </h2>` : '';
+            const logoHTML = entry.logo ? `
+              <div class="lead-logo-container sr" d="1">
+                <img src="${esc(entry.logo)}" alt="${esc(entry.logoAlt || entry.title)}" class="lead-logo${meta.largeLogo ? ' lead-logo--large' : ''}" />
+              </div>` : '';
+            const badgesHTML = [
+              meta.role ? `<span class="lead-badge gold">${esc(meta.role)}</span>` : '',
+              meta.org ? `<span class="lead-badge out">${esc(meta.org)}</span>` : '',
+              meta.period ? `<span class="lead-badge out">${esc(meta.period)}</span>` : ''
+            ].join('');
+            const quoteHTML = meta.quote ? `<p class="lead-quote">${esc(meta.quote)}</p>` : '';
             return `
-          <div class="sr">
-            <div class="lead-item-title">${esc(entry.title)}</div>
-            <div class="lead-year">${esc(entry.year)}</div>
-            <ul class="lead-buls">${buls}</ul>
-            ${lnk}
+          <div class="lead-section">
+            <div class="lead-left">
+              ${headerHTML}
+              <div class="lead-content-row${meta.largeLogo ? ' lead-content-row--wide' : ''}">
+                <div class="sr">
+                  <div class="lead-item-title">${esc(entry.title)}</div>
+                  <div class="lead-year">${esc(entry.year)}</div>
+                  <ul class="lead-buls">${buls}</ul>
+                  ${lnk}
+                </div>
+                ${logoHTML}
+              </div>
+            </div>
+            <div class="lead-right sr" d="2">
+              ${badgesHTML}
+              ${quoteHTML}
+            </div>
           </div>`;
           }).join('');
         }

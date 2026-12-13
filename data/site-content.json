@@ -104,6 +104,8 @@
     {
       "title": "Founder & Captain — Tech Bizz Club",
       "year": "2022–2025",
+      "logo": "assets/tech_bizz_club_symbol.svg",
+      "logoAlt": "Tech Bizz Club Emblem",
       "bullets": [
         "Co-founded a student technical club to promote hands-on engineering and problem-solving culture.",
         "Worked on and mentored several student-led technical projects across mechanical, electronics, and software domains.",
@@ -113,6 +115,21 @@
       "link": {
         "href": "projects/project.html?id=tech-bizz-club",
         "label": "Learn more about Tech Bizz Club →",
+        "external": false
+      }
+    },
+    {
+      "title": "Lead, Outreach & Relations - The Robotics Society - Student Chapter, IIT Delhi",
+      "year": "2026 - ongoing",
+      "logo": "assets/TRS_SC_logo.svg",
+      "logoAlt": "The Robotics Society - Student Chapter, IIT Delhi logo",
+      "bullets": [
+        "Handle the student chapter’s relationships with industry and with teams and departments across the institute.",
+        "Organise workshops and expert interactions, and get hands-on with the society’s robotics projects."
+      ],
+      "link": {
+        "href": "projects/project.html?id=trs-student-chapter",
+        "label": "Learn more about TRS - Student Chapter →",
         "external": false
       }
     }
